@@ -4,6 +4,8 @@ Core ML files of the speech models that [Dotspeak](https://github.com/ysrdevs/do
 
 Dotspeak fetches a model itself when you choose it, so you do not need to download anything from this page.
 
+The same files are on Hugging Face, as [cohere-transcribe-2.0-nano-coreml](https://huggingface.co/ysrdevs/cohere-transcribe-2.0-nano-coreml) and [cohere-transcribe-2.0-coreml](https://huggingface.co/ysrdevs/cohere-transcribe-2.0-coreml). Dotspeak asks Hugging Face first and comes here if that fails.
+
 | Release | Model | Languages | Size |
 | --- | --- | --- | --- |
 | `transcribe2-nano` | Cohere Transcribe 2 Nano | 14 | 448 MB |
