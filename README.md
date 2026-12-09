@@ -26,6 +26,15 @@ Three compiled Core ML models and the word list:
 | `Decoder8.mlmodelc` | Writes the text, a piece of a word at a time | 8-bit integers |
 | `vocab.json` | The pieces of words | |
 
+The `transcribe2-nano` release also holds what gives the time of each word, 160 MB:
+
+| | What it does | Weights |
+| --- | --- | --- |
+| `Timing8.mlmodelc` | Says, for every 80 ms of the picture, which piece of a word is heard there | An 8-bit palette |
+| `timing.json` | The tables the text is laid over those answers with | |
+
+They time the words of both models, and Dotspeak fetches them only when asked to in Settings.
+
 A release cannot hold folders, so each file is named by its path with `__` where the path has `/`: `Encoder8.mlmodelc__weights__weight.bin` is `Encoder8.mlmodelc/weights/weight.bin`. `SHA256SUMS` lists the checksum of every file under its real path.
 
 The models need macOS 15 or later.
@@ -37,7 +46,7 @@ The models need macOS 15 or later.
 
 Both are by Cohere, under the Apache License 2.0, a copy of which is in this repository.
 
-The files here are changed from the originals: converted from PyTorch to Core ML, split into the three models above with fixed sizes, and stored with 8-bit weights. The parts of the models that give the time of each word are left out.
+The files here are changed from the originals: converted from PyTorch to Core ML, split into the three models above with fixed sizes, and stored with 8-bit weights. Of the two parts of a model that give the time of each word, the first is `Timing8`, made from Transcribe 2 Nano. The second, which moves each time to the nearest 10 ms, is left out, so a word's times are in steps of 80 ms.
 
 [Scripts/convert](https://github.com/ysrdevs/dotspeak/tree/main/Scripts/convert) in Dotspeak's repository holds the scripts that made them and says how to check the result against the original.
 
